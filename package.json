@@ -47,7 +47,7 @@
       "icon": "build/icon.ico"
     },
     "portable": {
-      "artifactName": "Saa-Clock-${version}.exe",
+      "artifactName": "StudyClock-${version}.exe",
       "requestExecutionLevel": "user",
       "unpackDirName": "SaaClock"
     },
@@ -57,7 +57,7 @@
       "ar"
     ],
     "nsis": {
-      "artifactName": "Saa-Clock-Setup-${version}.exe",
+      "artifactName": "StudyClock-Setup-${version}.exe",
       "oneClick": false,
       "perMachine": false,
       "allowElevation": false,

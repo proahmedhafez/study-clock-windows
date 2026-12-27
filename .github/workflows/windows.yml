@@ -20,7 +20,7 @@ jobs:
         run: npm ci
 
       - name: Build portable exe and NSIS installer
-        run: npx electron-builder --win portable nsis --x64
+        run: npx electron-builder --win portable nsis --x64 --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: false
 

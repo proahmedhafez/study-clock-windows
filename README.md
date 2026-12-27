@@ -1,8 +1,10 @@
-# الساعة — Saa Clock
+# Study Clock — الساعة
 
 ساعة مكتب ومذاكرة لويندوز، مبنية بـ Electron وتشتغل أوفلاين بالكامل. الشاشة تفضل صاحية، والتطبيق يفضل فوق كل النوافذ، و١٨ وش ساعة بتتقلب بينهم بالسحب.
 
 A desk and focus clock for Windows, built with Electron and fully offline. It keeps the display awake, stays on top of other windows, and has 18 clock faces you swipe between.
+
+**Android / أندرويد:** [proahmedhafez/study-clock-android](https://github.com/proahmedhafez/study-clock-android) — نسخة الأندرويد من نفس التطبيق (النسخة الأولى بـFlutter، محفوظة كأرشيف).
 
 ![الساعة](screenshots/face-00.png)
 
@@ -66,7 +68,7 @@ npm start
 npm run dist:win
 ```
 
-الناتج في `dist`: `Saa-Clock-1.0.0.exe` (ملف محمول يفتح من غير تثبيت) و`Saa-Clock-Setup-1.0.0.exe` (مثبت NSIS ليه اختصار على الديسكتوب وفي قائمة ابدأ، وبيتسطب للمستخدم من غير صلاحيات أدمن). ملف الـ workflow جاهز في `.github/workflows/windows.yml` (بيشتغل على push أو يدوي من تبويب Actions، وبيرفع الملفين كـ artifact).
+الناتج في `dist`: `StudyClock-1.0.0.exe` (ملف محمول يفتح من غير تثبيت) و`StudyClock-Setup-1.0.0.exe` (مثبت NSIS ليه اختصار على الديسكتوب وفي قائمة ابدأ، وبيتسطب للمستخدم من غير صلاحيات أدمن). ملف الـ workflow جاهز في `.github/workflows/windows.yml` (بيشتغل على push أو يدوي من تبويب Actions، وبيرفع الملفين كـ artifact).
 
 The output is `dist/Saa-Clock-1.0.0.exe`, a single portable file that runs without installing. A GitHub Actions workflow is included in `.github/workflows/windows.yml` (runs on push or manually from the Actions tab and uploads the exe as an artifact).
 
