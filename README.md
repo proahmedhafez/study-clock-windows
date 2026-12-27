@@ -4,6 +4,13 @@
 
 A desk and focus clock for Windows, built with Electron and fully offline. It keeps the display awake, stays on top of other windows, and has 18 clock faces you swipe between.
 
+## تحميل · Download
+
+أحدث نسخة من صفحة الـReleases: **[Study Clock — Windows v1.0.0](https://github.com/proahmedhafez/study-clock-windows/releases/tag/v1.0.0)**
+
+- `StudyClock-Setup-1.0.0.exe` — مثبت للمستخدم، مش محتاج صلاحيات أدمن.
+- `StudyClock-1.0.0.exe` — نسخة محمولة، ملف واحد بدون تثبيت.
+
 **Android / أندرويد:** [proahmedhafez/study-clock-android](https://github.com/proahmedhafez/study-clock-android) — نسخة الأندرويد من نفس التطبيق (النسخة الأولى بـFlutter، محفوظة كأرشيف).
 
 ![الساعة](screenshots/face-00.png)
