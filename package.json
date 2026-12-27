@@ -1,0 +1,54 @@
+{
+  "name": "saa-clock",
+  "productName": "الساعة",
+  "version": "1.0.0",
+  "description": "ساعة المكتب — الساعة",
+  "main": "main.js",
+  "author": "Ahmed Abdelhafez",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win portable --x64"
+  },
+  "devDependencies": {
+    "electron": "^40.10.6",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.ahmedhafez.saa",
+    "productName": "الساعة",
+    "artifactName": "Saa-Clock-${version}.exe",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico"
+    },
+    "portable": {
+      "artifactName": "Saa-Clock-${version}.exe",
+      "requestExecutionLevel": "user",
+      "unpackDirName": "SaaClock"
+    },
+    "compression": "normal",
+    "electronLanguages": [
+      "en-US",
+      "ar"
+    ]
+  }
+}

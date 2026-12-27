@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>
+  html,body{margin:0;width:512px;height:512px;background:transparent;overflow:hidden}
+  .tile{width:512px;height:512px;border-radius:118px;position:relative;overflow:hidden;
+    background:
+      radial-gradient(70% 60% at 50% 0%, #2a4a9e 0%, #12213f 42%, #070c18 78%, #04060d 100%);
+    box-shadow: inset 0 2px 0 rgba(255,255,255,.18), inset 0 0 60px rgba(91,140,255,.25);
+    display:grid;place-items:center}
+  .glow{position:absolute;inset:0;background:radial-gradient(42% 34% at 50% 26%, rgba(91,140,255,.55), transparent 70%)}
+  svg{position:relative;width:340px;height:340px}
+  .rim{fill:none;stroke:rgba(255,255,255,.22);stroke-width:9}
+  .rim2{fill:none;stroke:rgba(91,140,255,.55);stroke-width:5;stroke-linecap:round}
+  .hand{stroke:#eef3ff;stroke-linecap:round}
+  .sec{stroke:#7fe3d4;stroke-linecap:round}
+  .cap{fill:#7fe3d4}
+</style></head>
+<body>
+  <div class="tile">
+    <div class="glow"></div>
+    <svg viewBox="0 0 200 200">
+      <circle class="rim" cx="100" cy="100" r="86"/>
+      <circle class="rim2" cx="100" cy="100" r="86" stroke-dasharray="330 210" transform="rotate(-90 100 100)"/>
+      <line class="hand" x1="100" y1="100" x2="100" y2="52" stroke-width="13"/>
+      <line class="hand" x1="100" y1="100" x2="146" y2="118" stroke-width="9"/>
+      <line class="sec" x1="100" y1="112" x2="100" y2="34" stroke-width="4"/>
+      <circle class="cap" cx="100" cy="100" r="8"/>
+    </svg>
+  </div>
+</body></html>
