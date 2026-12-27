@@ -66,7 +66,7 @@ npm start
 npm run dist:win
 ```
 
-الناتج `dist/Saa-Clock-1.0.0.exe` — ملف واحد محمول، يفتح من غير تثبيت. ملف الـ workflow جاهز في `.github/workflows/windows.yml` (بيشتغل على push أو يدوي من تبويب Actions، وبيرفع الملف كـ artifact).
+الناتج في `dist`: `Saa-Clock-1.0.0.exe` (ملف محمول يفتح من غير تثبيت) و`Saa-Clock-Setup-1.0.0.exe` (مثبت NSIS ليه اختصار على الديسكتوب وفي قائمة ابدأ، وبيتسطب للمستخدم من غير صلاحيات أدمن). ملف الـ workflow جاهز في `.github/workflows/windows.yml` (بيشتغل على push أو يدوي من تبويب Actions، وبيرفع الملفين كـ artifact).
 
 The output is `dist/Saa-Clock-1.0.0.exe`, a single portable file that runs without installing. A GitHub Actions workflow is included in `.github/workflows/windows.yml` (runs on push or manually from the Actions tab and uploads the exe as an artifact).
 
