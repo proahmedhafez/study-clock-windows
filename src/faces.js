@@ -23,6 +23,20 @@ function numWord(n) {
   return `${AR_NUM[ones]} و${tensWord}`;
 }
 
+/* Egyptian Arabic plurals for minutes and hours */
+function minutesWord(n) {
+  if (n === 1) return 'دقيقة';
+  if (n === 2) return 'دقيقتين';
+  if (n >= 3 && n <= 10) return `${numWord(n)} دقايق`;
+  return `${numWord(n)} دقيقة`;
+}
+function hoursWord(n) {
+  if (n === 1) return 'ساعة';
+  if (n === 2) return 'ساعتين';
+  if (n >= 3 && n <= 10) return `${numWord(n)} ساعات`;
+  return `${numWord(n)} ساعة`;
+}
+
 const pad2 = (n) => String(n).padStart(2, '0');
 const arabicDate = (d) => `${AR_WD[d.getDay()]} ${d.getDate()} ${AR_MONTH[d.getMonth()]}`;
 
@@ -310,8 +324,8 @@ reg('words', 'بالحروف', () => {
       else if (m === 15) tail = 'و <span class="hl">ربع</span>';
       else if (m === 30) tail = 'و <span class="hl">نص</span>';
       else if (m === 45) tail = '<span class="hl">إلا ربع</span>';
-      else if (m < 30) tail = `و <span class="hl">${numWord(m)}</span> دقيقة`;
-      else tail = `<span class="hl">إلا ${numWord(60 - m)}</span> دقيقة`;
+      else if (m < 30) tail = `و <span class="hl">${minutesWord(m)}</span>`;
+      else tail = `<span class="hl">إلا ${minutesWord(60 - m)}</span>`;
       const hourWord = AR_HOUR[(m > 45 ? h + 1 : h) % 12];
       const day = h24 < 12 ? 'الصبح' : (h24 < 17 ? 'بعد الضهر' : 'بالليل');
       w.innerHTML = `الساعة <span class="hl">${hourWord}</span> ${tail}<br><span class="soft" style="font-size:.6em">${day}</span>`;
@@ -506,7 +520,7 @@ reg('pomo', 'بومودورو', () => {
       time.textContent = `${pad2(Math.floor(left / 60))}:${pad2(Math.floor(left % 60))}`;
       const total = (p.phase === 'focus' ? p.focusMin : p.breakMin) * 60 || 1;
       arc.setAttribute('stroke-dashoffset', (578 * (1 - left / total)).toFixed(1));
-      cap.textContent = `الجلسة ${p.session} · مذاكرة النهاردة ${st.studyToday} دقيقة`;
+      cap.textContent = `الجلسة ${p.session} · مذاكرة النهاردة ${minutesWord(st.studyToday)}`;
     }
   };
 });
@@ -601,7 +615,9 @@ reg('day', 'يومك', () => {
       bar.style.width = p.toFixed(2) + '%';
       pct.textContent = `عدّى ${Math.round(p)}% من اليوم`;
       const rem = 86400 - secs;
-      left.textContent = `فاضل ${Math.floor(rem / 3600)} ساعة و ${Math.floor((rem % 3600) / 60)} دقيقة`;
+      const rh = Math.floor(rem / 3600);
+      const rm = Math.floor((rem % 3600) / 60);
+      left.textContent = rm ? `فاضل ${hoursWord(rh)} و ${minutesWord(rm)}` : `فاضل ${hoursWord(rh)}`;
     }
   };
 });
@@ -712,7 +728,7 @@ reg('study', 'مذاكرة', () => {
       t.innerHTML = timeLine(d, st);
       const cur = (st.subjects || []).find((s) => s.current);
       name.textContent = cur ? cur.name : 'مفيش مادة متحددة';
-      c.textContent = `مذاكرة النهاردة ${st.studyToday} دقيقة`;
+      c.textContent = `مذاكرة النهاردة ${minutesWord(st.studyToday)}`;
     }
   };
 });

@@ -419,7 +419,7 @@ function buildTimerSheet(body) {
     const left = Math.max(0, p.remaining);
     time.textContent = `${pad2(Math.floor(left / 60))}:${pad2(left % 60)}`;
     toggle.textContent = p.running ? 'وقّف' : (p.remaining === p.focusMin * 60 || p.remaining === p.breakMin * 60 ? 'ابدأ' : 'كمّل');
-    stats.querySelector('.hint').textContent = `${studyToday()} دقيقة مذاكرة · الجلسة ${p.session}`;
+    stats.querySelector('.hint').textContent = `${minutesWord(studyToday())} مذاكرة · الجلسة ${p.session}`;
     if (document.activeElement !== focusInput) focusInput.value = p.focusMin;
     if (document.activeElement !== breakInput) breakInput.value = p.breakMin;
   };
